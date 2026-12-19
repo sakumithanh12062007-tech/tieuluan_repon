@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trang Chủ | Monster Burger</title>
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- A. MENU -->
+        <nav>
+            <div class="logo">
+                <a href="index.html"><img src="image/logo.png" alt="Monster Burger"></a>
+            </div>
+
+            <input type="checkbox" id="nav-toggle" hidden>
+            <label for="nav-toggle" class="hamburger">&#9776;</label>
+
+            <div class="menu">
+                <ul>
+                    <li><a href="index.html">TRANG CHỦ</a></li>
+                    <li><a href="cart.html">GIỎ HÀNG</a></li>
+                    <li>
+                        <a href="sanpham.html">SẢN PHẨM</a>
+                        <ul>
+                            <li><a href="sanpham.html?loai=BurgerBo">Burger Bò</a></li>
+                            <li><a href="sanpham.html?loai=BurgerGa">Burger Gà</a></li>
+                            <li><a href="sanpham.html?loai=BurgerHS">Burger Hải Sản</a></li>
+                            <li><a href="sanpham.html?loai=BurgerChay">Burger Healthy</a></li>
+                            <li><a href="sanpham.html?loai=UuDai">Ưu đãi</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="gioithieu.html">GIỚI THIỆU</a></li>
+                    <li><a href="tintuc.html">TIN TỨC</a></li>
+                    <li><a href="lienhe.html">LIÊN HỆ</a></li>
+                    <li><a href="#" id="menuLogin">ĐĂNG NHẬP</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- B. BANNER -->
+        <div class="container">
+            <div class="row">
+                <div class="banner1">
+                    <img src="image/banner3.jpg" alt="Monster Burger" id="banner">
+                    <i class="fa-solid fa-angle-left btn-left" onclick="left()"></i>
+                    <i class="fa-solid fa-angle-right btn-right" onclick="right()"></i>
+                </div>
+                <div class="banner2">
+                    <img src="image/bannerdoc.png" alt="Ưu đãi Monster Burger">
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <h1>GIỚI THIỆU</h1>
+        </div>
+        <!-- B2. GIỚI THIỆU: chữ nằm trên ảnh, ưu điểm nằm bên dưới -->
+        <section class="gt" id="gioithieu">
+            <img class="gt-bg" src="image/gioithieu.jpg" alt="Burger đặc trưng Monster Burger">
+            <div class="gt-nd">
+                <span class="gt-meta">Về Monster Burger</span>
+                <h2>Monster Burger – Bùng nổ hương vị trong từng chiếc bánh.</h2>
+                <p>
+                    Monster Burger là điểm đến dành cho những ai yêu thích đồ ăn nhanh thơm ngon và tiện lợi.
+                    Chúng tôi mang đến những chiếc burger hấp dẫn với sự kết hợp giữa bánh mì, nhân burger
+                    và các loại sốt đậm vị.
+                </p>
+            </div>
+        </section>
+
+        <div class="gt-uudiem">
+            <div class="gt-item">
+                <div class="gt-icon">🍔</div>
+                <div>
+                    <h3>Thực đơn đa dạng</h3>
+                    <p>Nhiều lựa chọn burger bò, burger gà, burger hải sản và burger chay.</p>
+                </div>
+            </div>
+            <div class="gt-item">
+                <div class="gt-icon">🥬</div>
+                <div>
+                    <h3>Chú trọng nguyên liệu</h3>
+                    <p>Kết hợp các nguyên liệu phù hợp để tạo nên hương vị hấp dẫn trong từng phần ăn.</p>
+                </div>
+            </div>
+            <div class="gt-item">
+                <div class="gt-icon">❤️</div>
+                <div>
+                    <h3>Phục vụ bằng sự tận tâm</h3>
+                    <p>Mong muốn mang đến trải nghiệm đặt món thuận tiện và hài lòng cho khách hàng.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- C. SẢN PHẨM NỔI BẬT (3 thẻ) -->
+        <div class="row">
+            <h1>SẢN PHẨM NỔI BẬT</h1>
+        </div>
+        <div class="row" id="noibat"></div>
+
+        <div class="giua">
+            <a class="nut-phu" href="sanpham.html">Xem tất cả sản phẩm →</a>
+        </div>
+
+
+        <!-- D. TIN TỨC NỔI BẬT -->
+        <div class="row">
+            <h1>TIN TỨC NỔI BẬT</h1>
+        </div>
+        <div class="tin-nb">
+            <img class="tin-nb-bg" src="image/tintuc.jpg" alt="Thị trường đồ ăn nhanh">
+            <div class="tin-nb-nd">
+                <span class="tin-nb-meta">MONSTER BURGER | Tin thị trường</span>
+                <h3>Thị trường đồ ăn nhanh Việt Nam tiếp tục thay đổi</h3>
+                <p>
+                    Ngành F&amp;B Việt Nam tiếp tục tăng trưởng nhưng cạnh tranh ngày càng cao.
+                    Các cửa hàng cần chú trọng chất lượng món ăn, giá cả hợp lý và trải nghiệm
+                    khách hàng để tạo sự khác biệt.
+                </p>
+                <a class="nut-chinh" href="tintuc.html">Đọc thêm →</a>
+            </div>
+        </div>
+
+        <!-- E. ĐÁNH GIÁ KHÁCH HÀNG -->
+        <div class="row" id="danhgia">
+            <h1>ĐÁNH GIÁ KHÁCH HÀNG</h1>
+        </div>
+        <p class="cuahang-sub">Khách hàng nói gì về Monster Burger</p>
+
+        <div class="dg-list">
+            <div class="dg-card">
+                <div class="dg-top">
+                    <img class="dg-avt" src="image/cay-phuong.jpg" alt="Cay Phường">
+                    <div>
+                        <h3>Cay Phường</h3>
+                        <div class="dg-sao" aria-label="5 trên 5 sao">★★★★★</div>
+                    </div>
+                </div>
+                <p>“Gọi Korean Yangnyeom Chicken Burger mà cay ngọt đúng kiểu Hàn, ăn xong vừa xuýt xoa vừa
+                    muốn gọi thêm cái nữa. Gà chiên giòn rụm, sốt đậm vị. Hết hồn luôn!”</p>
+                <span class="dg-mon">Đã mua: Korean Yangnyeom Chicken Burger</span>
+            </div>
+
+            <div class="dg-card">
+                <div class="dg-top">
+                    <img class="dg-avt" src="image/master-kungfu.jpg" alt="Master KungFu">
+                    <div>
+                        <h3>Master KungFu</h3>
+                        <div class="dg-sao" aria-label="5 trên 5 sao">★★★★★</div>
+                    </div>
+                </div>
+                <p>“Một miếng Truffle Mayo Beef Burger là thấy khí thông kinh mạch. Thịt bò áp chảo đúng chuẩn
+                    cao thủ, sốt nấm Truffle thơm lừng. Quán phục vụ nhanh, chấm 10 điểm võ công!”</p>
+                <span class="dg-mon">Đã mua: Truffle Mayo Beef Burger</span>
+            </div>
+
+            <div class="dg-card">
+                <div class="dg-top">
+                    <img class="dg-avt" src="image/dui-de.jpg" alt="Dui Dẻ">
+                    <div>
+                        <h3>Dui Dẻ</h3>
+                        <div class="dg-sao" aria-label="5 trên 5 sao">★★★★★</div>
+                    </div>
+                </div>
+                <p>“Phân vân cả buổi vì món nào cũng hấp dẫn, cuối cùng chọn Garlic Butter Steak Burger. Bò dày mọng
+                    nước, sốt bơ tỏi tan chảy, ăn xong hết phân vân luôn. Chắc chắn sẽ quay lại!”</p>
+                <span class="dg-mon">Đã mua: Garlic Butter Steak Burger</span>
+            </div>
+        </div>
+
+        <!-- F. CHÂN TRANG -->
+        <footer class="footer">
+            <div class="footer-container">
+                <div class="footer-brand">
+                    <h2>MONSTER BURGER</h2>
+                    <p>Cắn một miếng — ngon hết ý!</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Khám phá</h3>
+                    <ul>
+                        <li><a href="gioithieu.html">Giới thiệu</a></li>
+                        <li><a href="sanpham.html">Thực đơn burger</a></li>
+                        <li><a href="sanpham.html?loai=UuDai">Ưu đãi</a></li>
+                        <li><a href="cart.html">Giỏ hàng</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3><a href="lienhe.html">Liên hệ</a></h3>
+                    <ul>
+                        <li>215 Nguyễn Văn Luông, phường Bình Phú, TP. Hồ Chí Minh</li>
+                        <li><a href="tel:0988658530">0988 658 530</a></li>
+                        <li><a href="mailto:lienhe@monsterburger.vn">lienhe@monsterburger.vn</a></li>
+                        <li>Mở cửa 08:00 – 21:00 hàng ngày</li>
+                    </ul>
+                </div>
+            </div>
+            <p class="footer-bottom">© 2026 Monster Burger</p>
+        </footer>
+    </div>
+
+    <script src="js/ds.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/shop.js"></script>
+
+    <script>
+        // ----- Sản phẩm nổi bật: muốn đổi món nào thì sửa số id trong dòng này -----
+        const noiBat = [1, 5, 9];
+        document.getElementById('noibat').innerHTML =
+            ds.filter(p => noiBat.includes(p.id)).map(renderCard).join('');
+
+        // ----- Banner chuyển ảnh -----
+        const arr = ["image/banner3.jpg", "image/banner1.jpg", "image/banner4.png"];
+        let vt = 0;
+        const banner = document.getElementById("banner");
+
+        function right() { vt = (vt + 1) % arr.length; banner.src = arr[vt]; }
+        function left() { vt = (vt - 1 + arr.length) % arr.length; banner.src = arr[vt]; }
+        // setInterval(right, 3000); // tạm ngưng tự chuyển ảnh, bỏ dấu // đầu dòng để bật lại
+    </script>
+
+    
+
+<script src="js/common.js"></script>
+</body>
+
+</html>

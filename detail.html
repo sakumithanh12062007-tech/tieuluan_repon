@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chi tiết | Monster Burger</title>
+    <link rel="stylesheet" href="css/index.css">
+</head>
+
+<body>
+
+    <div class="container">
+        <nav>
+            <div class="logo">
+                <a href="index.html"><img src="image/logo.png" alt="Monster Burger"></a>
+            </div>
+
+            <input type="checkbox" id="nav-toggle" hidden>
+            <label for="nav-toggle" class="hamburger">&#9776;</label>
+
+            <div class="menu">
+                <ul>
+                    <li><a href="index.html">TRANG CHỦ</a></li>
+                    <li><a href="cart.html">GIỎ HÀNG</a></li>
+                    <li>
+                        <a href="sanpham.html">SẢN PHẨM</a>
+                        <ul>
+                            <li><a href="sanpham.html?loai=BurgerBo">Burger Bò</a></li>
+                            <li><a href="sanpham.html?loai=BurgerGa">Burger Gà</a></li>
+                            <li><a href="sanpham.html?loai=BurgerHS">Burger Hải Sản</a></li>
+                            <li><a href="sanpham.html?loai=BurgerChay">Burger Healthy</a></li>
+                            <li><a href="sanpham.html?loai=UuDai">Ưu đãi</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="gioithieu.html">GIỚI THIỆU</a></li>
+                    <li><a href="tintuc.html">TIN TỨC</a></li>
+                    <li><a href="lienhe.html">LIÊN HỆ</a></li>
+                    <li><a href="#" id="menuLogin">ĐĂNG NHẬP</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <div class="ct-wrap" id="ctWrap">
+            <div class="ct-anh">
+                <img id="detail-big" src="image/cb.jpg" alt="Burger">
+            </div>
+
+            <div class="ct-info">
+                <span class="nhan-loai" id="loai"></span>
+                <h1 id="ten"></h1>
+                <h2 id="gia"></h2>
+                <p id="mota"></p>
+
+                <div class="ct-nut">
+                    <button class="nut-chinh" id="btnAdd">Thêm vào giỏ</button>
+                    <a class="nut-phu" href="sanpham.html">← Xem thêm sản phẩm</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="row" id="tieuDeTuongTu">
+            <h1>SẢN PHẨM TƯƠNG TỰ</h1>
+        </div>
+        <div class="row" id="sptt"></div>
+
+        <footer class="footer">
+            <div class="footer-container">
+                <div class="footer-brand">
+                    <h2>MONSTER BURGER</h2>
+                    <p>Cắn một miếng — ngon hết ý!</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Khám phá</h3>
+                    <ul>
+                        <li><a href="gioithieu.html">Giới thiệu</a></li>
+                        <li><a href="sanpham.html">Thực đơn burger</a></li>
+                        <li><a href="sanpham.html?loai=UuDai">Ưu đãi</a></li>
+                        <li><a href="cart.html">Giỏ hàng</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3><a href="lienhe.html">Liên hệ</a></h3>
+                    <ul>
+                        <li>215 Nguyễn Văn Luông, phường Bình Phú, TP. Hồ Chí Minh</li>
+                        <li><a href="tel:0988658530">0988 658 530</a></li>
+                        <li><a href="mailto:lienhe@monsterburger.vn">lienhe@monsterburger.vn</a></li>
+                        <li>Mở cửa 08:00 – 21:00 hàng ngày</li>
+                    </ul>
+                </div>
+            </div>
+            <p class="footer-bottom">© 2026 Monster Burger</p>
+        </footer>
+    </div>
+
+    <script src="js/ds.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/shop.js"></script>
+
+    <script>
+        // Lấy id từ đường dẫn: detail.html?id=3
+        const id = Number(new URLSearchParams(window.location.search).get('id'));
+        const p = ds.find(x => x.id === id);
+
+        if (p) {
+            document.title = p.ten + ' | Monster Burger';
+            document.getElementById('detail-big').src = 'image/' + p.hinh;
+            document.getElementById('detail-big').alt = p.ten;
+            document.getElementById('loai').innerText = tenLoai(p.loai);
+            document.getElementById('ten').innerText = p.ten;
+            document.getElementById('gia').innerText = tien(giaBan(p)) + (p.giam ? ' (giảm ' + p.giam + '%)' : '');
+            document.getElementById('mota').innerText = p.mota.replace(/^[•\s]+/, '');
+            document.getElementById('btnAdd').onclick = () => addCart(p.id);
+
+            // Sản phẩm tương tự: cùng loại, trừ chính nó
+            const tuongTu = ds.filter(x => x.loai === p.loai && x.id !== p.id);
+            document.getElementById('sptt').innerHTML = tuongTu.map(renderCard).join('');
+            if (tuongTu.length === 0) document.getElementById('tieuDeTuongTu').style.display = 'none';
+        } else {
+            document.getElementById('ctWrap').innerHTML =
+                '<div class="ct-info"><h1>Không tìm thấy sản phẩm</h1>' +
+                '<a class="nut-chinh" href="sanpham.html">Về trang sản phẩm</a></div>';
+            document.getElementById('tieuDeTuongTu').style.display = 'none';
+        }
+    </script>
+
+<script src="js/common.js"></script>
+</body>
+
+</html>
